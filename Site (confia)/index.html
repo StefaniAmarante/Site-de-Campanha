@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html>
+<head lang="pt-br">
+	<meta charset="utf-8">
+	<title>Taverna dos Idiotas</title>
+	<link rel="stylesheet" type="text/css" href="C:\Users\Adm\Desktop\Aves de Fogo\RPG\Site (confia)">
+</head>
+<body>
+	<!----barra de navegação---->
+<div>
+	<div class="container-fluid">		
+		<h3>Taverna dos Idiotas</h3>
+		<span class="navbar-toggler-icon"></span>
+		<nav>
+      <div class="nav-links">
+        <a href="Livros.html">Livros</a>
+        <a href="links.html">Links</a>
+        <a href="Participante.html">Participante</a>
+        <a href="Estatistica.html">Estatísticas</a>
+      </div>
+      <div class="search-bar">
+      <input type="text" placeholder="Pesquisar..." />
+      <button>o-</button>
+      </div>
+    </nav>	
+	</div>	
+</div>
+
+
+<!-- ---------- CARROSSEL ---------- -->
+  <div class="carousel">
+    <img src="https://picsum.photos/900/300?random=1" class="active" alt="Imagem 1">
+    <img src="https://picsum.photos/900/300?random=2" alt="Imagem 2">
+    <img src="https://picsum.photos/900/300?random=3" alt="Imagem 3">
+    <img src="https://picsum.photos/900/300?random=4" alt="Imagem 4">
+    <img src="https://picsum.photos/900/300?random=5" alt="Imagem 5">
+    <button class="prev">⟨</button>
+    <button class="next">⟩</button>
+  </div>
+
+  <!-- ---------- CAIXA DE TEXTO ---------- -->
+  <section class="content">
+    <h2>Taverna dos Idiotas</h2>
+    <p>Um grupo de amigos casualmente jogando RPG. Falando besteira, jogando como se o mundo fosse apenas nosso, começando uma competição para ver quem será o mestre da proxíma grande campanha.</p>
+  </section>
+
+  <!-- ---------- SEÇÃO PODCAST ---------- -->
+  <section class="podcast">
+    <h2>Ouça nosso Podcast!</h2>
+    <p>Texto provisório sobre o podcast. Aqui você pode colocar uma breve descrição, o tema e o link para ouvir os episódios completos.</p>
+    <img src="Stanczyk.jpg" alt="Imagem do Podcast">
+    <br>
+    <button onclick="window.open('https://open.spotify.com/show/7Iw520gmae1nOC6jNXboFK', '_blank')">Ouvir no Spotify</button>
+  </section>
+
+  <!-- ---------- RODAPÉ ---------- -->
+  <footer>
+    <p>Siga-nos nas redes sociais!</p>
+    <a href="https://www.instagram.com/tdi.of?igsh=a2dxN3Z3MzZrcjFq" target="_blank">
+      <img src="https://cdn-icons-png.flaticon.com/512/2111/2111463.png" alt="Instagram">
+    </a>
+    <a href="https://open.spotify.com/show/7Iw520gmae1nOC6jNXboFK" target="_blank">
+      <img src="https://cdn-icons-png.flaticon.com/512/174/174872.png" alt="Spotify">
+    </a>
+  </footer>
+
+  <!-- ---------- SCRIPT DO CARROSSEL ---------- -->
+  <script>
+    const images = document.querySelectorAll('.carousel img');
+    let current = 0;
+
+    function showImage(index) {
+      images.forEach((img, i) => img.classList.toggle('active', i === index));
+    }
+
+    document.querySelector('.next').addEventListener('click', () => {
+      current = (current + 1) % images.length;
+      showImage(current);
+    });
+
+    document.querySelector('.prev').addEventListener('click', () => {
+      current = (current - 1 + images.length) % images.length;
+      showImage(current);
+    });
+
+    // Troca automática a cada 4 segundos
+    setInterval(() => {
+      current = (current + 1) % images.length;
+      showImage(current);
+    }, 4000);
+  </script>
+
+
+
+
+
+</body>
+  <style>
+    /* ---------- ESTILOS GERAIS ---------- */
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      background-color: #f8f8f8;
+      color: #333;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    h1, h2, h3 {
+      margin: 0.5em 0;
+    }
+
+    /* ---------- BARRA DE NAVEGAÇÃO ---------- */
+    nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background-color: #e0e0e0;
+      padding: 10px 20px;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 20px;
+    }
+
+    .nav-links a {
+      font-weight: bold;
+      color: #333;
+    }
+
+    .nav-links a:hover {
+      color: #666;
+    }
+
+    .search-bar {
+      display: flex;
+      align-items: center;
+    }
+
+    .search-bar input {
+      padding: 5px 8px;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+    }
+
+    .search-bar button {
+      padding: 6px 10px;
+      margin-left: 5px;
+      border: none;
+      background-color: #ccc;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+
+    /* ---------- CARROSSEL ---------- */
+    .carousel {
+      position: relative;
+      width: 100%;
+      max-width: 900px;
+      margin: 20px auto;
+      overflow: hidden;
+      border-radius: 8px;
+    }
+
+    .carousel img {
+      width: 100%;
+      display: none;
+    }
+
+    .carousel img.active {
+      display: block;
+    }
+
+    .carousel button {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      background-color: rgba(255, 255, 255, 0.6);
+      border: none;
+      cursor: pointer;
+      padding: 10px;
+      border-radius: 50%;
+    }
+
+    .carousel button:hover {
+      background-color: rgba(255, 255, 255, 0.9);
+    }
+
+    .prev { left: 10px; }
+    .next { right: 10px; }
+
+    /* ---------- CONTEÚDO PRINCIPAL ---------- */
+    .content {
+      max-width: 900px;
+      margin: 30px auto;
+      padding: 20px;
+      background-color: #fff;
+      border-radius: 8px;
+    }
+
+    .content p {
+      line-height: 1.6;
+    }
+
+    /* ---------- SEÇÃO DO PODCAST ---------- */
+    .podcast {
+      max-width: 900px;
+      margin: 30px auto;
+      padding: 20px;
+      background-color: #f1f1f1;
+      border-radius: 8px;
+      text-align: center;
+    }
+
+    .podcast img {
+      width: 200px;
+      border-radius: 8px;
+      margin: 10px 0;
+    }
+
+    .podcast button {
+      background-color: #ccc;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    .podcast button:hover {
+      background-color: #aaa;
+    }
+
+    /* ---------- RODAPÉ ---------- */
+    footer {
+      background-color: #e0e0e0;
+      padding: 15px;
+      text-align: center;
+    }
+
+    footer a img {
+      width: 30px;
+      height: 30px;
+      margin: 0 5px;
+      vertical-align: middle;
+    }
+
+    footer p {
+      margin: 10px 0 5px;
+      font-weight: bold;
+    }
+  </style>
+</html>

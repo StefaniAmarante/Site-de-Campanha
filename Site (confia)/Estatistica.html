@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html>
+<headlang="pt-br">
+	<meta charset="utf-8">
+	<title>Estatistícas</title>
+	<link rel="stylesheet" type="text/css" href="C:\Users\Adm\Desktop\Aves de Fogo\RPG\Site (confia)">
+</head>
+<body>
+	<header>
+    <button class="back-button" onclick="window.location.href='index.html'">
+      <span></span> Voltar
+    </button>
+    <h1>Estatísticas</h1>
+    <div style="width: 60px;"></div>
+  </header>
+
+  <div class="spacer"></div>
+
+  <!-- Tabela de Lista em Ordem -->
+  <h2>Lista em Ordem</h2>
+  <table id="listaTabela">
+    <thead>
+      <tr>
+        <th>N°</th>
+        <th>Nome</th>
+        <th>Tema</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td>1</td><td>Warley</td><td>Terror/Policial</td></tr>
+      <tr><td>2</td><td>Enzo</td><td>Terror/Comédia Dramatica</td></tr>
+      <tr><td>3</td><td>Natã</td><td>Caçada Noturna</td></tr>
+      <tr><td>4</td><td>Rhuan</td><td>Viagem Temporal</td></tr>
+      <tr><td>5</td><td>Guilherme</td><td>Império Perdido</td></tr>
+      <tr><td>6</td><td>Caio</td><td>Magia Selvagem</td></tr>
+      <tr><td>7</td><td>Stefani</td><td>Cidade Proibida</td></tr>
+      <tr><td>8</td><td>Evandro</td><td>Sombras do Norte</td></tr>
+      <tr><td>9</td><td>Braunn</td><td>Mecha/Aventura</td></tr>
+    </tbody>
+  </table>
+
+  <!-- Critérios de Avaliação -->
+  <textarea rows="10" readonly>
+                                            NOTAS DE 0 A 10 
+                  Critérios de avaliação da competição de Mestres da Taverna dos Idiotas
+
+	                  1. Diversão Geral ()
+	O quanto a sessão foi divertida, envolvente e deixou boas lembranças?
+
+	                  2. História e Ambientação ()
+	A trama fez sentido? Teve boas reviravoltas, ritmo e atmosfera?
+
+	                  3. Desempenho do Mestre ()
+	O mestre manteve o ritmo, interpretou bem NPCs, reagiu aos jogadores?
+
+	                  4. Liberdade no mundo ()
+	Os jogadores têm uma rota específica, mas estão presos nela sem poder explorar até executar a missão?
+
+	                  5. Equilíbrio e Desfecho ()
+	O desafio foi justo? O final foi satisfatório e coerente com as escolhas?
+  </textarea>
+
+  <!-- Tabela de Pontuação -->
+  <h2>Pontuação</h2>
+  <table id="pontuacaoTabela">
+    <thead>
+      <tr>
+        <th>Nome</th>
+        <th>Critério 1</th>
+        <th>Critério 2</th>
+        <th>Critério 3</th>
+        <th>Critério 4</th>
+        <th>Critério 5</th>
+        <th>Total</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td>Warley</td><td contenteditable>5</td><td contenteditable>4</td><td contenteditable>5</td><td contenteditable>4</td><td contenteditable>5</td><td>4.6</td></tr>
+      <tr><td>Enzo</td><td contenteditable>4</td><td contenteditable>4</td><td contenteditable>3</td><td contenteditable>4</td><td contenteditable>5</td><td>4.0</td></tr>
+      <tr><td>Natã</td><td contenteditable>5</td><td contenteditable>5</td><td contenteditable>4</td><td contenteditable>3</td><td contenteditable>5</td><td>4.4</td></tr>
+      <tr><td>Rhuan</td><td contenteditable>3</td><td contenteditable>4</td><td contenteditable>3</td><td contenteditable>4</td><td contenteditable>3</td><td>3.4</td></tr>
+      <tr><td>Guilherme</td><td contenteditable>4</td><td contenteditable>5</td><td contenteditable>4</td><td contenteditable>5</td><td contenteditable>4</td><td>4.4</td></tr>
+      <tr><td>Caio</td><td contenteditable>5</td><td contenteditable>5</td><td contenteditable>5</td><td contenteditable>4</td><td contenteditable>5</td><td>4.8</td></tr>
+      <tr><td>Stefani</td><td contenteditable>3</td><td contenteditable>4</td><td contenteditable>3</td><td contenteditable>3</td><td contenteditable>4</td><td>3.4</td></tr>
+      <tr><td>Evandro</td><td contenteditable>4</td><td contenteditable>4</td><td contenteditable>4</td><td contenteditable>5</td><td contenteditable>4</td><td>4.2</td></tr>
+      <tr><td>Braunn</td><td contenteditable>5</td><td contenteditable>3</td><td contenteditable>4</td><td contenteditable>3</td><td contenteditable>5</td><td>4.0</td></tr>
+    </tbody>
+  </table>
+
+  <!-- Botões -->
+  <div class="buttons">
+    <button onclick="exportarCSV()">Exportar Resultados (CSV)</button>
+    <input type="file" id="fileInput" accept=".csv" style="display:none" onchange="importarCSV(event)">
+    <button onclick="document.getElementById('fileInput').click()">Importar CSV</button>
+  </div>
+
+  <!-- Gráficos -->
+<!--- fazer depois -->
+
+
+<div class="section">
+    <h2>Lista - Top 3 do Ranking</h2>
+    <table id="top3-table">
+      <thead>
+        <tr>
+          <th>Posição</th>
+          <th>Nome</th>
+          <th>Total</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>1°</td>
+          <td contenteditable="true">Participante 1</td>
+          <td contenteditable="true">8</td>
+        </tr>
+        <tr>
+          <td>2°</td>
+          <td contenteditable="true">Participante 2</td>
+          <td contenteditable="true">7.5</td>
+        </tr>
+        <tr>
+          <td>3°</td>
+          <td contenteditable="true">Participante 3</td>
+          <td contenteditable="true">6.8</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2>Comparativo Geral – Top 3</h2>
+    <canvas id="top3Chart"></canvas>
+  </div>
+
+
+<footer>
+    <p>Siga-nos nas redes sociais!</p>
+    <a href="https://instagram.com" target="_blank">
+      <img src="https://cdn-icons-png.flaticon.com/512/2111/2111463.png" alt="Instagram">
+    </a>
+    <a href="https://spotify.com" target="_blank">
+      <img src="https://cdn-icons-png.flaticon.com/512/174/174872.png" alt="Spotify">
+    </a>
+  </footer>
+
+  <script>
+    const cores = [
+      '#f44336','#9c27b0','#3f51b5','#03a9f4','#009688','#4caf50','#ffc107','#ff5722','#795548'
+    ];
+
+    const tabela = document.getElementById('pontuacaoTabela').getElementsByTagName('tbody')[0];
+    const chartArea = document.getElementById('chartArea');
+    const charts = {};
+
+    function gerarGraficos() {
+      chartArea.innerHTML = '';
+      for (let i = 0; i < tabela.rows.length; i++) {
+        const linha = tabela.rows[i];
+        const nome = linha.cells[0].innerText;
+        const valores = [
+          parseFloat(linha.cells[1].innerText) || 0,
+          parseFloat(linha.cells[2].innerText) || 0,
+          parseFloat(linha.cells[3].innerText) || 0,
+          parseFloat(linha.cells[4].innerText) || 0,
+          parseFloat(linha.cells[5].innerText) || 0
+        ];
+
+        const container = document.createElement('div');
+        container.className = 'chart-container';
+        container.innerHTML = `<h3>${nome}</h3><canvas id="chart${i}"></canvas>`;
+        chartArea.appendChild(container);
+
+        const ctx = document.getElementById(`chart${i}`).getContext('2d');
+        charts[nome] = new Chart(ctx, {
+          type: 'bar',
+          data: {
+            labels: ['1','2','3','4','5'],
+            datasets: [{
+              label: 'Pontuação',
+              data: valores,
+              backgroundColor: cores[i % cores.length]
+            }]
+          },
+          options: {
+            scales: {
+              x: { title: { display: true, text: 'Critérios' } },
+              y: { min: 0, max: 10, title: { display: true, text: 'Pontuação' } }
+            }
+          }
+        });
+      }
+    }
+
+    gerarGraficos();
+
+    tabela.addEventListener('input', () => {
+      for (let i = 0; i < tabela.rows.length; i++) {
+        const linha = tabela.rows[i];
+        let total = 0;
+        for (let j = 1; j <= 5; j++) {
+          total += parseFloat(linha.cells[j].innerText) || 0;
+        }
+        linha.cells[6].innerText = total;
+
+        const nome = linha.cells[0].innerText;
+        if (charts[nome]) {
+          charts[nome].data.datasets[0].data = [
+            parseFloat(linha.cells[1].innerText) || 0,
+            parseFloat(linha.cells[2].innerText) || 0,
+            parseFloat(linha.cells[3].innerText) || 0,
+            parseFloat(linha.cells[4].innerText) || 0,
+            parseFloat(linha.cells[5].innerText) || 0
+          ];
+          charts[nome].update();
+        }
+      }
+    });
+
+    /*script do ranking*/
+
+ const ctx = document.getElementById('top3Chart').getContext('2d');
+
+    const chart = new Chart(ctx, {
+      type: 'bar',
+      data: {
+        labels: ['Participante 1', 'Participante 2', 'Participante 3'],
+        datasets: [{
+          label: 'Pontuação Média',
+          data: [8, 7.5, 6.8],
+          backgroundColor: ['#a0a0a0', '#c0c0c0', '#e0e0e0']
+        }]
+      },
+      options: {
+        scales: {
+          y: {
+            beginAtZero: true,
+            max: 10,
+            title: { display: true, text: 'Pontuação Média' }
+          },
+          x: {
+            title: { display: true, text: 'Participantes' }
+          }
+        }
+      }
+    });
+
+    // Atualiza o gráfico ao editar a tabela
+    document.querySelectorAll('#top3-table td[contenteditable="true"]').forEach(cell => {
+      cell.addEventListener('input', () => {
+        const rows = document.querySelectorAll('#top3-table tbody tr');
+        const labels = [];
+        const data = [];
+        rows.forEach(row => {
+          const nome = row.cells[1].textContent.trim();
+          const total = parseFloat(row.cells[2].textContent) || 0;
+          labels.push(nome);
+          data.push(total);
+        });
+        chart.data.labels = labels;
+        chart.data.datasets[0].data = data;
+        chart.update();
+      });
+    });
+
+    /* grafico de  participação */
+
+
+
+  </script>
+
+
+</body>
+
+<style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background-color: #f5f5f5;
+      color: #333;
+    }
+
+    header {
+      background-color: #e0e0e0;
+      padding: 10px 20px;
+      position: fixed;
+      top: 0;
+      width: 100%;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+      z-index: 1000;
+      text-align: center;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    header h1 {
+      margin: 0 auto;
+    }
+
+    .back-button {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      background-color: #bdbdbd;
+      color: #333;
+      font-weight: bold;
+      border: none;
+      border-radius: 8px;
+      padding: 8px 12px;
+      cursor: pointer;
+      transition: background-color 0.3s;
+    }
+
+    .back-button:hover {
+      background-color: #9e9e9e;
+    }
+
+    .back-button span {
+      font-size: 18px;
+    }
+
+    .spacer {
+      height: 80px;
+    }
+
+    h2 {
+      text-align: center;
+      color: #333;
+    }
+
+    table {
+      width: 90%;
+      margin: 20px auto;
+      border-collapse: collapse;
+      background-color: #fff;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    table th, table td {
+      border: 1px solid #ccc;
+      padding: 10px;
+      text-align: center;
+    }
+
+    table th {
+      background-color: #e0e0e0;
+    }
+
+    textarea {
+      display: block;
+      width: 90%;
+      margin: 20px auto;
+      padding: 15px;
+      border: 1px solid #bbb;
+      border-radius: 10px;
+      background-color: #fff;
+      resize: none;
+    }
+
+    .charts {
+      width: 90%;
+      margin: 30px auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 30px;
+    }
+
+    .chart-container {
+      background-color: #fff;
+      padding: 15px;
+      border-radius: 10px;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+      text-align: center;
+    }
+
+    .buttons {
+      text-align: center;
+      margin-top: 20px;
+    }
+
+    button {
+      padding: 12px 25px;
+      margin: 5px;
+      border: none;
+      border-radius: 8px;
+      background-color: #bdbdbd;
+      color: #333;
+      font-weight: bold;
+      cursor: pointer;
+      transition: background-color 0.3s;
+    }
+
+    button:hover {
+      background-color: #9e9e9e;
+    }
+
+    footer {
+      background-color: #e0e0e0;
+      text-align: center;
+      padding: 20px 10px;
+      margin-top: 40px;
+    }
+
+    footer a {
+      margin: 0 10px;
+      text-decoration: none;
+    }
+
+    footer img {
+      width: 30px;
+      height: 30px;
+      vertical-align: middle;
+    }
+  </style>
+</html>
